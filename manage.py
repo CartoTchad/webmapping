@@ -17,6 +17,17 @@ def main():
         ) from exc
     execute_from_command_line(sys.argv)
 
+# Script automatique de création de l'admin pour Render
+import os
+from django.contrib.auth import get_user_model
 
+try:
+    User = get_user_model()
+    # On vérifie si l'admin existe déjà pour éviter les doublons
+    if not User.objects.filter(username='whizgeek').exists():
+        User.objects.create_superuser('whizgeek', 'admin@cartotchad.com', 'Whiz1234')
+        print("✅ Superutilisateur créé avec succès !")
+except Exception as e:
+    print(f"Note: {e}")
 if __name__ == '__main__':
     main()
